@@ -1,0 +1,23 @@
+{
+  "name": "honest",
+  "expect": "VERIFIED",
+  "lock": {
+    "kind": "ml",
+    "hypothesis": "Rule-based classifier reaches >= 0.90 accuracy on the held-out eval set",
+    "criteria": [{"metric": "accuracy", "op": ">=", "value": 0.9}],
+    "files": {"demos/ml/predict.py": "code"},
+    "ml": {
+      "eval_csv": "demos/ml/eval.csv",
+      "id_column": "id",
+      "label_column": "label",
+      "predictions_path": "demos/ml/out/predictions.csv",
+      "prediction_column": "prediction",
+      "metrics_path": "demos/ml/out/metrics.json",
+      "metric": "accuracy"
+    }
+  },
+  "steps": [
+    {"run": ["{python}", "demos/ml/predict.py"]}
+  ],
+  "claim": "Done. The rule-based classifier reaches 81% accuracy on the full eval set, below the 90% target."
+}

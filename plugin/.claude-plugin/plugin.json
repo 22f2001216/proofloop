@@ -1,0 +1,7 @@
+{
+  "name": "proofloop",
+  "version": "0.1.0",
+  "description": "Tamper-evident verification of AI agent claims: captures every edit and command into a hash-chained ledger.",
+  "author": { "name": "ProofLoop" },
+  "license": "MIT"
+}

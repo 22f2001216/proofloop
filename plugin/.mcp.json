@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "proofloop": {
+      "command": "proofloop-mcp",
+      "env": {
+        "PROOFLOOP_ROOT": "${CLAUDE_PROJECT_DIR}"
+      }
+    }
+  }
+}

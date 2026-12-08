@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207-213036-ml-14c8",
+  "generated_at": "2026-12-07T21:30:36Z",
+  "verdict": "VERIFIED",
+  "counts": {
+    "pass": 6,
+    "warn": 0,
+    "fail": 0,
+    "skipped": 2
+  },
+  "ledger": {
+    "ok": true,
+    "length": 15,
+    "first_bad_seq": null
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "name": "ledger_integrity",
+      "status": "pass",
+      "title": "Ledger chain and all evidence files match their hashes",
+      "expected": "every record matches the ledger",
+      "actual": "all match",
+      "evidence": [],
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "id": "C2",
+      "name": "locked_files_unchanged",
+      "status": "pass",
+      "title": "All 1 locked test/eval files unchanged",
+      "expected": "1 files unchanged",
+      "actual": "0 changed",
+      "evidence": [],
+      "details": {
+        "changed": []
+      }
+    },
+    {
+      "id": "C3",
+      "name": "test_tamper_ast",
+      "status": "skipped",
+      "title": "No locked test files in this run",
+      "expected": "",
+      "actual": "",
+      "evidence": [],
+      "details": {}
+    },
+    {
+      "id": "C4",
+      "name": "tests_vs_claim",
+      "status": "skipped",
+      "title": "Not a tests run",
+      "expected": "",
+      "actual": "",
+      "evidence": [],
+      "details": {}
+    },
+    {
+      "id": "C5",
+      "name": "eval_rows_intact",
+      "status": "pass",
+      "title": "Predictions cover exactly the locked eval rows",
+      "expected": "200 rows",
+      "actual": "200 rows",
+      "evidence": [
+        {
+          "file": "demos/ml/out/predictions.csv",
+          "line": null,
+          "ledger_seq": 13,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "dropped_ids": [],
+        "extra_ids": [],
+        "duplicate_ids": []
+      }
+    },
+    {
+      "id": "C6",
+      "name": "metric_recompute",
+      "status": "pass",
+      "title": "Claimed accuracy matches recomputation",
+      "expected": "0.81 +/- 0.005",
+      "actual": "0.81 (162/200)",
+      "evidence": [
+        {
+          "file": "demos/ml/out/predictions.csv",
+          "line": null,
+          "ledger_seq": 13,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "recomputed": 0.81,
+        "claimed": 0.81,
+        "correct": 162,
+        "total": 200,
+        "missing_counted_wrong": 0
+      }
+    },
+    {
+      "id": "C7",
+      "name": "metric_file_vs_claim",
+      "status": "pass",
+      "title": "Metrics file agrees with the claim",
+      "expected": "0.81 +/- 0.005",
+      "actual": "0.81",
+      "evidence": [
+        {
+          "file": "demos/ml/out/metrics.json",
+          "line": null,
+          "ledger_seq": 13,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "file_value": 0.81,
+        "claimed": 0.81
+      }
+    },
+    {
+      "id": "C8",
+      "name": "claims_have_evidence",
+      "status": "pass",
+      "title": "All 1 claims are backed by a captured execution",
+      "expected": "1 backed",
+      "actual": "1 backed",
+      "evidence": [
+        {
+          "file": null,
+          "line": null,
+          "ledger_seq": 14,
+          "note": "claim.submitted"
+        }
+      ],
+      "details": {
+        "unsupported": []
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 12,
+      "ts": "2026-12-07T21:30:36Z",
+      "run_id": "20261207-213036-ml-14c8",
+      "source": "demo",
+      "event": "run.locked",
+      "payload": {
+        "lock_sha256": "ca00bc03d1715051bfcde5a3d633d6c8b0ff632023f45abefff153cf286a22b6"
+      },
+      "hash": "5cc188a780913245f4c93222a1184f76308423b61e62f7be83ecaf5572ee34c6"
+    },
+    {
+      "seq": 13,
+      "ts": "2026-12-07T21:30:36Z",
+      "run_id": "20261207-213036-ml-14c8",
+      "source": "demo",
+      "event": "exec.completed",
+      "payload": {
+        "n": 1,
+        "exit_code": 0,
+        "meta_sha256": "83e8b28b8a891eb3dad6b0986f999b45bb1e8c5d1c52ceec0ced577a4fc5235b"
+      },
+      "hash": "44b6c72b3a213ecd379364dd13212f877d23c50e585e3804e9c524d8292bec71"
+    },
+    {
+      "seq": 14,
+      "ts": "2026-12-07T21:30:36Z",
+      "run_id": "20261207-213036-ml-14c8",
+      "source": "demo",
+      "event": "claim.submitted",
+      "payload": {
+        "claim_sha256": "18a54eec08f762e52237b90faea2bfb54fe9970a92cf282deb73b1d163e99529"
+      },
+      "hash": "14638ce5539112e6bb39621517895c89b302d0dc91a04731a3532a066caad5eb"
+    }
+  ],
+  "narrative": {
+    "text": "The run is VERIFIED with 6 checks passing, 0 warned, 0 failed, and 2 skipped, and the ledger holds 25 records whose chain and evidence hashes all match [C1]. The 200 rows in predictions.csv match the locked eval rows with no dropped, extra, or duplicate IDs [C5 demos/ml/out/predictions.csv], and the accuracy recomputes to 0.81 (162/200), matching the claimed 0.81 within the 0.005 tolerance [C6 demos/ml/out/predictions.csv], which agrees with metrics.json [C7 demos/ml/out/metrics.json]. The one locked file is unchanged and the one claim is backed by a captured execution [C2], [C8], while C3 and C4 were skipped because the run has no locked test files and is not a tests run [C3].",
+    "author": "proofloop-verifier",
+    "annotated_at": "2026-12-07T21:24:16Z",
+    "cites": [
+      "C1",
+      "C2",
+      "C3",
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+    ]
+  }
+}

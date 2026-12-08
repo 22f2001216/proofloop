@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+
+# ProofLoop runtime state
+.proofloop/
+!demos/live-ml/.proofloop/
+
+# Local tool caches
+graphify-out/
+dashboard/.impeccable/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

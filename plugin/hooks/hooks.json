@@ -1,0 +1,13 @@
+{
+  "description": "Record every file edit and shell command into the ProofLoop ledger",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "proofloop capture", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

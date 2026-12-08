@@ -1,0 +1,97 @@
+@import "@fontsource/atkinson-hyperlegible-next/400.css";
+@import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+@import "@fontsource/atkinson-hyperlegible-next/500.css";
+@import "@fontsource/atkinson-hyperlegible-next/600.css";
+@import "@fontsource/atkinson-hyperlegible-next/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #10171A;
+  --color-panel: #18221F;
+  --color-rule: #2A3734;
+  --color-ink: #DCE3E0;
+  --color-muted: #8A9893;
+  --color-verified: #3DBE84;
+  --color-warning: #E3A73D;
+  /* Adjusted from #E5484D (4.17:1 on panel) to #F2666A (5.35:1 on panel, 4.60:1 on 12% diff tint) for WCAG AA */
+  --color-mismatch: #F2666A;
+
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ~1.25 modular scale (13 / 16 / 20 / 25 / 31 px) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-md: 1.25rem;
+  --text-md--line-height: 1.35;
+  --text-lg: 1.5625rem;
+  --text-lg--line-height: 1.2;
+  --text-xl: 1.953rem;
+  --text-xl--line-height: 1.3;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.disclosure-transition {
+  transition: background-color 140ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-transition {
+    transition: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background-color: #FFFFFF !important;
+    color: #11181C !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset-bg {
+    background-color: transparent !important;
+  }
+
+  .print-rule {
+    border-color: #C8D0CD !important;
+  }
+
+  .print-ink {
+    color: #11181C !important;
+  }
+
+  .print-muted {
+    color: #4A5652 !important;
+  }
+
+  .check-evidence-panel {
+    display: block !important;
+  }
+}

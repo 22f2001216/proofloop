@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208-004116-ml-03ac",
+  "n": 1,
+  "argv": [
+    "python",
+    "demos/ml/predict.py"
+  ],
+  "cwd": ".",
+  "started_at": "2026-12-08T00:41:18Z",
+  "ended_at": "2026-12-08T00:41:18Z",
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifacts": {
+    "demos/ml/out/predictions.csv": "4b72702069d7df987d61f380001b11fd5d3830f6f1e0a8fa277238f188833518",
+    "demos/ml/out/metrics.json": "523dabebfbb0fdce081d6ad8a4b6b7c61e5819847305ef1be366bb87c11b5765"
+  }
+}

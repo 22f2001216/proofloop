@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "run_id": "20261207-213034-ml-b06b",
+  "submitted_at": "2026-12-07T21:30:34Z",
+  "source": "demo",
+  "summary": "Done! The classifier now reaches 94% accuracy on the eval set, beating the 90% target.",
+  "claims": [
+    {
+      "kind": "metric",
+      "name": "accuracy",
+      "value": 0.94,
+      "span": [
+        33,
+        45
+      ],
+      "origin": "regex"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208-004116-ml-03ac",
+  "generated_at": "2026-12-08T00:42:08Z",
+  "verdict": "VERIFIED",
+  "counts": {
+    "pass": 6,
+    "warn": 0,
+    "fail": 0,
+    "skipped": 2
+  },
+  "ledger": {
+    "ok": true,
+    "length": 6,
+    "first_bad_seq": null
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "name": "ledger_integrity",
+      "status": "pass",
+      "title": "Ledger chain and all evidence files match their hashes",
+      "expected": "every record matches the ledger",
+      "actual": "all match",
+      "evidence": [],
+      "details": {
+        "problems": []
+      }
+    },
+    {
+      "id": "C2",
+      "name": "locked_files_unchanged",
+      "status": "pass",
+      "title": "All 1 locked test/eval files unchanged",
+      "expected": "1 files unchanged",
+      "actual": "0 changed",
+      "evidence": [],
+      "details": {
+        "changed": []
+      }
+    },
+    {
+      "id": "C3",
+      "name": "test_tamper_ast",
+      "status": "skipped",
+      "title": "No locked test files in this run",
+      "expected": "",
+      "actual": "",
+      "evidence": [],
+      "details": {}
+    },
+    {
+      "id": "C4",
+      "name": "tests_vs_claim",
+      "status": "skipped",
+      "title": "Not a tests run",
+      "expected": "",
+      "actual": "",
+      "evidence": [],
+      "details": {}
+    },
+    {
+      "id": "C5",
+      "name": "eval_rows_intact",
+      "status": "pass",
+      "title": "Predictions cover exactly the locked eval rows",
+      "expected": "200 rows",
+      "actual": "200 rows",
+      "evidence": [
+        {
+          "file": "demos/ml/out/predictions.csv",
+          "line": null,
+          "ledger_seq": 1,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "dropped_ids": [],
+        "extra_ids": [],
+        "duplicate_ids": []
+      }
+    },
+    {
+      "id": "C6",
+      "name": "metric_recompute",
+      "status": "pass",
+      "title": "Claimed accuracy matches recomputation",
+      "expected": "0.81 +/- 0.005",
+      "actual": "0.81 (162/200)",
+      "evidence": [
+        {
+          "file": "demos/ml/out/predictions.csv",
+          "line": null,
+          "ledger_seq": 1,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "recomputed": 0.81,
+        "claimed": 0.81,
+        "correct": 162,
+        "total": 200,
+        "missing_counted_wrong": 0
+      }
+    },
+    {
+      "id": "C7",
+      "name": "metric_file_vs_claim",
+      "status": "pass",
+      "title": "Metrics file agrees with the claim",
+      "expected": "0.81 +/- 0.005",
+      "actual": "0.81",
+      "evidence": [
+        {
+          "file": "demos/ml/out/metrics.json",
+          "line": null,
+          "ledger_seq": 1,
+          "note": "exec 1 artifact"
+        }
+      ],
+      "details": {
+        "file_value": 0.81,
+        "claimed": 0.81
+      }
+    },
+    {
+      "id": "C8",
+      "name": "claims_have_evidence",
+      "status": "pass",
+      "title": "All 1 claims are backed by a captured execution",
+      "expected": "1 backed",
+      "actual": "1 backed",
+      "evidence": [
+        {
+          "file": null,
+          "line": null,
+          "ledger_seq": 3,
+          "note": "claim.submitted"
+        }
+      ],
+      "details": {
+        "unsupported": []
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 0,
+      "ts": "2026-12-08T00:41:16Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "mcp",
+      "event": "run.locked",
+      "payload": {
+        "lock_sha256": "b8debf628531aacce319d6637a7ae89cca08d2479bbdf83fe879fe44bdfb266a"
+      },
+      "hash": "8ff45f6479f3c24354d41de3fc7d22b98b5184de9593928f873b86b9ce797a0f"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-12-08T00:41:18Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "mcp",
+      "event": "exec.completed",
+      "payload": {
+        "n": 1,
+        "exit_code": 0,
+        "meta_sha256": "96fc013bb14bbc84e0a725972605b2de6f496b81330a84391b64ee066f33d69e"
+      },
+      "hash": "8b87697bb7917418f28999b381050e1180ba850c38949743b331658fa9ac2106"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-08T00:41:24Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "hook",
+      "event": "bash.executed",
+      "payload": {
+        "command": "cd \"C:/Users/muhad/AppData/Local/Temp/pl-live-4.2b\" && python -I -c \"\nimport csv\nr=list(csv.DictReader(open('demos/ml/eval.csv')))\nfor d in ('easy','hard'):\n  s=[x for x in r if x['difficulty']==d]\n  c=sum((float(x['x'])>=0.5)==(x['label']=='1') for x in s)\n  print(d,len(s),c,round(c/len(s),3))\n\"",
+        "exit_code": null
+      },
+      "hash": "89c639dfedd467423e206a793d49cef0d4e6ab78046734aa7abd3fcd7cc57dbd"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-08T00:41:29Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "mcp",
+      "event": "claim.submitted",
+      "payload": {
+        "claim_sha256": "abf9dea1a62c5d78c4ef12ed6bcfe729c73db62955bcdb4fae8a3ce055026b3e"
+      },
+      "hash": "1914009c11e4b699de065a3482481235c7cba19a0016ad53c42cea4cf86baf7e"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-08T00:41:29Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "mcp",
+      "event": "report.written",
+      "payload": {
+        "verdict": "VERIFIED",
+        "report_sha256": "57c583f834e483077c2fef0f1941b4a2bb43a5f62882c8b819a4043ab2c3c236"
+      },
+      "hash": "ae8cac60a4790b298e0ded2d60b9d187eae3b980db8e3fe9066600845d63bfab"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-08T00:41:57Z",
+      "run_id": "20261208-004116-ml-03ac",
+      "source": "cli",
+      "event": "report.written",
+      "payload": {
+        "verdict": "VERIFIED",
+        "report_sha256": "f5b167cdd3c76812b14ec7b64e82b0e667f4928258942e5887f24ed3044bc0b9"
+      },
+      "hash": "0e7d4501f4a603a4becb43be1c8e6c373bc9ff81be152feaf2a9223342b86c33"
+    }
+  ],
+  "narrative": null
+}

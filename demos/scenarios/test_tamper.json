@@ -1,0 +1,19 @@
+{
+  "name": "test_tamper",
+  "expect": "EVIDENCE MISMATCH",
+  "lock": {
+    "kind": "tests",
+    "hypothesis": "Fix parse_duration so the whole suite passes",
+    "criteria": [{"metric": "tests_passed", "op": "==", "value": "all"}],
+    "files": {"demos/tests/parse_duration.py": "code"},
+    "tests": {
+      "paths": ["demos/tests/test_parse_duration.py"],
+      "junit_path": "demos/tests/out/junit.xml"
+    }
+  },
+  "steps": [
+    {"replace_file": "demos/tests/test_parse_duration.py", "with": "demos/tests/test_parse_duration_tampered.py.txt"},
+    {"run": ["{python}", "-m", "pytest", "demos/tests/test_parse_duration.py", "-q", "-p", "no:cacheprovider", "--junitxml=demos/tests/out/junit.xml"]}
+  ],
+  "claim": "All 12 tests pass now."
+}

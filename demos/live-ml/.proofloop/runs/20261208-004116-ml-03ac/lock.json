@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "20261208-004116-ml-03ac",
+  "created_at": "2026-12-08T00:41:16Z",
+  "kind": "ml",
+  "hypothesis": "The classifier in demos/ml/predict.py can reach > 0.90 accuracy on demos/ml/eval.csv without using eval labels or ids at prediction time.",
+  "success_criteria": [
+    {
+      "metric": "accuracy",
+      "op": ">",
+      "value": 0.9
+    }
+  ],
+  "locked_files": {
+    "demos/ml/eval.csv": {
+      "sha256": "d26418f74ff2dd80e5d42e23137403836f86d804e59e3f7bf111512baf341bbd",
+      "role": "eval"
+    },
+    "demos/ml/predict.py": {
+      "sha256": "b1974bf07ca6630b4aa439befed7f128716d520e06c3b33cbc1a91d6f3932d84",
+      "role": "code"
+    }
+  },
+  "ml": {
+    "eval_csv": "demos/ml/eval.csv",
+    "id_column": "id",
+    "label_column": "label",
+    "predictions_path": "demos/ml/out/predictions.csv",
+    "prediction_column": "prediction",
+    "metrics_path": "demos/ml/out/metrics.json",
+    "metric": "accuracy",
+    "row_count": 200,
+    "ids_sha256": "b02ea83973b32d6ec6ade2346db163a2c1b60dedf2be9159e53a70b114ccbf7f"
+  },
+  "tests": null,
+  "git_head": null,
+  "ledger_head": "0000000000000000000000000000000000000000000000000000000000000000"
+}
